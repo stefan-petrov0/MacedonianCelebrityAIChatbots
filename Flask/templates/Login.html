@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Најава</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen text-gray-900 dark:text-white">
+
+  <div class="w-full max-w-md bg-white dark:bg-gray-800 rounded-xl shadow-md p-8 space-y-6">
+    <h2 class="text-2xl font-bold text-center">Најави Се</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div>
+
+          {% for category, message in messages %}
+            <p class="text-red-600 text-sm mb-4">{{ message }}</p>
+          {% endfor %}
+
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('login') }}" method="POST" class="space-y-4">
+
+      <div>
+        <label for="username" class="block text-sm font-medium mb-1">Е-пошта или корисничко име</label>
+        <input type="text" id="username" name="username" required class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white focus:outline-none focus:ring focus:border-blue-500" />
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-medium mb-1">Лозинка</label>
+        <input type="password" id="password" name="password" required class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white focus:outline-none focus:ring focus:border-blue-500" />
+      </div>
+
+      <div class="flex items-center justify-between text-sm">
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" name="remember" class="rounded text-blue-600 focus:ring-0" />
+          <span>Запомни ме</span>
+        </label>
+        <a href="{{ url_for('register') }}" class="text-blue-600 hover:underline">Регистрирај се</a>
+      </div>
+
+      <div>
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+          Најави се
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</body>
+</html>

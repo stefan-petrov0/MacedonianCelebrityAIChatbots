@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Регистрација</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-screen text-gray-900 dark:text-white">
+
+  <div class="w-full max-w-md bg-white dark:bg-gray-800 rounded-xl shadow-md p-8 space-y-6">
+    <h2 class="text-2xl font-bold text-center">Регистрирај Се</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div>
+
+          {% for category, message in messages %}
+            <p class="text-red-600 text-sm mb-4">{{ message }}</p>
+          {% endfor %}
+
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('register') }}" method="POST" class="space-y-4">
+
+      <div>
+        <label for="username" class="block text-sm font-medium mb-1">Е-пошта или корисничко име</label>
+        <input type="text" id="username" name="username" required class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white focus:outline-none focus:ring focus:border-blue-500" />
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-medium mb-1">Лозинка</label>
+        <input type="password" id="password" name="password" required class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white focus:outline-none focus:ring focus:border-blue-500" />
+      </div>
+
+      <div>
+        <label for="confirmPassword" class="block text-sm font-medium mb-1">Потврди ја лозинката</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required class="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white focus:outline-none focus:ring focus:border-blue-500" />
+      </div>
+
+      <hr class="w-[0px]">
+      <div>
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+          Регистрирај Се
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</body>
+</html>

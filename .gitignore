@@ -1,0 +1,5 @@
+flask/.env
+flask/__pycache__/
+flask/uploads/*
+!flask/uploads/.gitkeep
+test.py
